@@ -1,47 +1,37 @@
 @import "tailwindcss";
-@import "@fontsource/inter/400.css";
-@import "@fontsource/inter/500.css";
-@import "@fontsource/inter/600.css";
-@import "@fontsource/instrument-serif/400.css";
-@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource-variable/archivo";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
+/*
+  Swiss Ledger — satu keluarga fon, hitam tulen atas putih sejuk.
+  `--signal` hanya muncul sebagai tindak balas kepada pengguna:
+  gelang fokus, blok yang disentuh, dan isian blok "Yours".
+*/
 :root {
   color-scheme: light;
 
-  --page: #f6f5f2;
-  --surface: #ffffff;
-  --surface-hover: #f1efeb;
-  --line: rgba(28, 28, 26, 0.12);
-  --line-hover: rgba(28, 28, 26, 0.24);
-  --line-soft: rgba(28, 28, 26, 0.06);
-  --ink: #1c1c1a;
-  --ink-soft: #52504b;
-  --ink-muted: #75726b;
-  --ink-faint: #a3a09a;
-  --ink-decorative: rgba(28, 28, 26, 0.16);
-  --glow: rgba(28, 28, 26, 0.1);
+  --paper: #f4f5f3;
+  --ink: #000000;
+  --ink-soft: #4a4d4a;
+  --ink-muted: #6b6f6b;
+  --rule: #d5d8d4;
+  --signal: #d52b1e;
+  --on-ink: #ffffff;
+  --on-ink-soft: #b3b3b3;
 }
 
 @theme {
-  --font-family-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-family-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --font-family-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 @theme inline {
-  --color-page: var(--page);
-  --color-surface: var(--surface);
-  --color-surface-hover: var(--surface-hover);
-  --color-line: var(--line);
-  --color-line-hover: var(--line-hover);
-  --color-line-soft: var(--line-soft);
+  --color-paper: var(--paper);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-ink-muted: var(--ink-muted);
-  --color-ink-faint: var(--ink-faint);
-  --color-ink-decorative: var(--ink-decorative);
+  --color-rule: var(--rule);
+  --color-signal: var(--signal);
+  --color-on-ink: var(--on-ink);
+  --color-on-ink-soft: var(--on-ink-soft);
 }
 
 @layer base {
@@ -62,7 +52,7 @@
   }
 
   [id] {
-    scroll-margin-top: 6rem;
+    scroll-margin-top: 2rem;
   }
 
   a,
@@ -78,16 +68,21 @@
   }
 
   body {
-    background-color: var(--page);
+    background-color: var(--paper);
     color: var(--ink);
-    font-family: var(--font-family-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
-    background-color: rgba(28, 28, 26, 0.14);
-    color: var(--ink);
+    background-color: var(--ink);
+    color: var(--paper);
+  }
+
+  /* Gelang fokus tunggal untuk seluruh tapak — signal pada kertas dan pada blok hitam. */
+  :where(a, button, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
   }
 
   ::-webkit-scrollbar {
@@ -95,19 +90,190 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: var(--page);
+    background: var(--paper);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: var(--ink-faint);
-    border-radius: 4px;
+    background: var(--ink-muted);
   }
 }
 
-@keyframes rise-in {
+@layer components {
+  /*
+    Rantai blok (hero): lima blok projek disambung dengan garis,
+    diikuti ruang kosong dan blok "Yours".
+    Saiz blok: 36px (asas), 48px (sm), 56px (lg) — garis sejajar dengan pusat blok.
+  */
+  .chain > li {
+    position: relative;
+    min-width: 0;
+  }
+
+  .chain > .chain-item {
+    flex: 1 1 0%;
+  }
+
+  .chain > .chain-gap {
+    flex: 0 0 2.5rem;
+  }
+
+  .chain > .chain-next {
+    flex: 0 0 auto;
+  }
+
+  .chain > .chain-item::after {
+    content: "";
+    position: absolute;
+    left: calc(50% + 18px);
+    right: calc(-50% + 18px);
+    top: 17px;
+    height: 2px;
+    background: var(--ink);
+  }
+
+  /* Penyambung blok projek terakhir berhenti di tepi sel sendiri. */
+  .chain > .chain-item.chain-end::after {
+    right: 0;
+  }
+
+  .chain > .chain-gap::before {
+    content: "";
+    position: absolute;
+    inset: 17px 0 auto 0;
+    height: 2px;
+    background: var(--ink);
+  }
+
+  .chain > li:has(> a:hover)::after,
+  .chain > li:has(> a:focus-visible)::after {
+    background: var(--signal);
+  }
+
+  @media (min-width: 40rem) {
+    .chain > .chain-item::after {
+      left: calc(50% + 24px);
+      right: calc(-50% + 24px);
+      top: 23px;
+    }
+
+    .chain > .chain-item.chain-end::after {
+      right: 0;
+    }
+
+    .chain > .chain-gap::before {
+      top: 23px;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .chain > .chain-item::after {
+      left: calc(50% + 28px);
+      right: calc(-50% + 28px);
+      top: 27px;
+    }
+
+    .chain > .chain-item.chain-end::after {
+      right: 0;
+    }
+
+    .chain > .chain-gap::before {
+      top: 27px;
+    }
+  }
+
+  /* Skrin paling sempit: ruang lebih kecil supaya penyambung dan label tidak terkatup. */
+  @media (max-width: 359px) {
+    .chain > .chain-gap {
+      flex-basis: 1rem;
+    }
+  }
+
+  /*
+    Grid blok projek: penyambung mendatar hanya di antara blok yang berkongsi baris.
+    Pecahan baris — sm (2 lajur): 0-1, 2-3, 4, 5 · lg (3 lajur): 0-1-2, 3-4-5.
+    Pada satu lajur, blok disambung dengan garis menegak.
+  */
+  /*
+    Blok yang bertukar merah: semua teks di dalamnya dipaksa putih,
+    kerana warna lembut (2.39:1) tidak boleh dibaca atas --signal.
+  */
+  .block-link:hover *,
+  .block-link:focus-visible * {
+    color: var(--on-ink);
+  }
+
+  .block-grid > li {
+    position: relative;
+  }
+
+  .block-grid > li::after {
+    content: none;
+    position: absolute;
+    top: calc(50% - 1px);
+    right: -1rem;
+    width: 1rem;
+    height: 2px;
+    background: var(--ink);
+  }
+
+  .block-grid > li:not(:last-child):hover::after {
+    background: var(--signal);
+  }
+
+  @media (max-width: 39.99rem) {
+    .block-grid > li:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      left: calc(50% - 1px);
+      bottom: -1rem;
+      width: 2px;
+      height: 1rem;
+      background: var(--ink);
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .block-grid > li.c-sm::after,
+    .block-grid > li.c-sm-not-lg::after {
+      content: "";
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .block-grid > li.c-sm-not-lg::after {
+      content: none;
+    }
+
+    .block-grid > li.c-lg::after {
+      content: "";
+    }
+  }
+}
+
+/*
+  Satu urutan masuk sahaja: rantaian melukis diri dari kiri, kemudian teks dan kotak prompt.
+  Di luar keadaan ini elemen sentiasa kelihatan — tiada kandungan tersembunyi tanpa animasi.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    opacity: 0;
+    animation: enter 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    animation-delay: calc(var(--i, 0) * 80ms);
+  }
+
+  .chain > .chain-item::after,
+  .chain > .chain-gap::before {
+    transform: scaleX(0);
+    transform-origin: left center;
+    animation: draw 0.3s ease-out forwards;
+    animation-delay: calc(var(--i, 0) * 80ms + 60ms);
+  }
+}
+
+@keyframes enter {
   from {
     opacity: 0;
-    transform: translateY(0.75rem);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -115,13 +281,8 @@
   }
 }
 
-.rise {
-  opacity: 0;
-  animation: rise-in 0.7s ease-out forwards;
+@keyframes draw {
+  to {
+    transform: scaleX(1);
+  }
 }
-
-.rise-1 { animation-delay: 0.05s; }
-.rise-2 { animation-delay: 0.15s; }
-.rise-3 { animation-delay: 0.25s; }
-.rise-4 { animation-delay: 0.35s; }
-.rise-5 { animation-delay: 0.45s; }
