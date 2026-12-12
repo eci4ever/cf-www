@@ -1,37 +1,23 @@
 @import "tailwindcss";
-@import "@fontsource-variable/archivo";
 
 /*
-  Swiss Ledger — satu keluarga fon, hitam tulen atas putih sejuk.
-  `--signal` hanya muncul sebagai tindak balas kepada pengguna:
-  gelang fokus, blok yang disentuh, dan isian blok "Yours".
+  Rupa gelap rata: arang #16161a, teks putih, butang putih atau bergaris luar,
+  dan satu globus rangkaian yang berputar pada hero.
+  Tema blockchain di sini ialah hiasan sahaja — tiada hash atau nombor rekaan.
+  Semua teks menggunakan fon sistem, jadi tiada fon yang perlu dimuat turun.
 */
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  --paper: #f4f5f3;
-  --ink: #000000;
-  --ink-soft: #4a4d4a;
-  --ink-muted: #6b6f6b;
-  --rule: #d5d8d4;
-  --signal: #d52b1e;
-  --on-ink: #ffffff;
-  --on-ink-soft: #b3b3b3;
-}
-
-@theme {
-  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --night: #16161a;
+  --block: #5e7fa6;
+  --chain: #4f6f94;
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
-  --color-ink-muted: var(--ink-muted);
-  --color-rule: var(--rule);
-  --color-signal: var(--signal);
-  --color-on-ink: var(--on-ink);
-  --color-on-ink-soft: var(--on-ink-soft);
+  --color-night: var(--night);
+  --color-block: var(--block);
+  --color-chain: var(--chain);
 }
 
 @layer base {
@@ -52,11 +38,12 @@
   }
 
   [id] {
-    scroll-margin-top: 2rem;
+    scroll-margin-top: 6rem;
   }
 
   a,
-  button {
+  button,
+  summary {
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
   }
@@ -68,221 +55,175 @@
   }
 
   body {
-    background-color: var(--paper);
-    color: var(--ink);
+    background-color: var(--night);
+    color: #ffffff;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
-    background-color: var(--ink);
-    color: var(--paper);
+    background-color: var(--block);
+    color: var(--night);
   }
 
-  /* Gelang fokus tunggal untuk seluruh tapak — signal pada kertas dan pada blok hitam. */
-  :where(a, button, textarea, [tabindex]):focus-visible {
-    outline: 2px solid var(--signal);
+  /* Gelang fokus tunggal — putih, nyata di atas latar arang dan di sekeliling butang putih. */
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid #ffffff;
     outline-offset: 3px;
-  }
-
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: var(--paper);
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: var(--ink-muted);
   }
 }
 
 @layer components {
+  /* Bekas kandungan: tepi kiri 80px pada skrin 1440. */
+  .shell {
+    width: 100%;
+    max-width: 1328px;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  /* Lajur teks hero — pada desktop berhenti sebelum globus di separuh kanan. */
+  .copy {
+    max-width: 632px;
+  }
+
+  @media (min-width: 64rem) {
+    .copy {
+      max-width: min(632px, 48vw);
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 3rem;
+    padding-inline: 1.5rem;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      background-color 150ms ease-out,
+      border-color 150ms ease-out;
+  }
+
+  .btn-primary {
+    background-color: #ffffff;
+    color: var(--night);
+  }
+
+  .btn-primary:hover {
+    background-color: rgb(255 255 255 / 0.88);
+  }
+
+  .btn-ghost {
+    border-color: rgb(255 255 255 / 0.25);
+    color: #ffffff;
+  }
+
+  .btn-ghost:hover {
+    border-color: rgb(255 255 255 / 0.55);
+    background-color: rgb(255 255 255 / 0.04);
+  }
+
+  .btn-sm {
+    height: 2.5rem;
+    padding-inline: 1rem;
+    font-size: 14px;
+  }
+
+  /* Kad pautan untuk projek dan servis. */
+  .card {
+    display: flex;
+    height: 100%;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: 0.75rem;
+    transition:
+      border-color 150ms ease-out,
+      background-color 150ms ease-out;
+  }
+
+  .card:hover {
+    border-color: rgb(255 255 255 / 0.28);
+    background-color: rgb(255 255 255 / 0.03);
+  }
+
+  /* Kad Blog: garis luar putus-putus, membezakannya daripada kad produk. */
+  .card-outline {
+    border-style: dashed;
+  }
+
   /*
-    Rantai blok (hero): lima blok projek disambung dengan garis,
-    diikuti ruang kosong dan blok "Yours".
-    Saiz blok: 36px (asas), 48px (sm), 56px (lg) — garis sejajar dengan pusat blok.
+    Globus pada hero — hanya di dalam hero, ikut skrol bersama halaman.
+    Mudah alih: jalur di atas teks. Desktop (≥lg): separuh kanan hero, dengan
+    tepi kiri yang pudar supaya tidak menghampiri lajur teks.
+    Globus itu sendiri dilukis dalam src/scripts/globe.ts.
   */
-  .chain > li {
-    position: relative;
-    min-width: 0;
-  }
-
-  .chain > .chain-item {
-    flex: 1 1 0%;
-  }
-
-  .chain > .chain-gap {
-    flex: 0 0 2.5rem;
-  }
-
-  .chain > .chain-next {
-    flex: 0 0 auto;
-  }
-
-  .chain > .chain-item::after {
-    content: "";
+  .globe-layer {
     position: absolute;
-    left: calc(50% + 18px);
-    right: calc(-50% + 18px);
-    top: 17px;
-    height: 2px;
-    background: var(--ink);
+    inset-inline: 0;
+    top: 0;
+    z-index: 0;
+    height: 27rem;
+    pointer-events: none;
   }
 
-  /* Penyambung blok projek terakhir berhenti di tepi sel sendiri. */
-  .chain > .chain-item.chain-end::after {
-    right: 0;
-  }
-
-  .chain > .chain-gap::before {
-    content: "";
+  /* Butang jeda: di penjuru kiri bawah jalur globus pada mudah alih, kanan bawah hero pada desktop. */
+  .globe-toggle {
     position: absolute;
-    inset: 17px 0 auto 0;
-    height: 2px;
-    background: var(--ink);
+    top: calc(27rem - 3.75rem);
+    left: 1rem;
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgb(255 255 255 / 0.65);
+    border-radius: 9999px;
+    color: rgb(255 255 255 / 0.65);
+    transition:
+      color 150ms ease-out,
+      border-color 150ms ease-out,
+      background-color 150ms ease-out;
   }
 
-  .chain > li:has(> a:hover)::after,
-  .chain > li:has(> a:focus-visible)::after {
-    background: var(--signal);
+  .globe-toggle:hover {
+    color: #ffffff;
+    border-color: #ffffff;
+    background-color: rgb(255 255 255 / 0.06);
   }
 
+  /* Tablet: jalur lebih tinggi supaya globus lebih besar. */
   @media (min-width: 40rem) {
-    .chain > .chain-item::after {
-      left: calc(50% + 24px);
-      right: calc(-50% + 24px);
-      top: 23px;
+    .globe-layer {
+      height: 38rem;
     }
 
-    .chain > .chain-item.chain-end::after {
-      right: 0;
-    }
-
-    .chain > .chain-gap::before {
-      top: 23px;
+    .globe-toggle {
+      top: calc(38rem - 3.75rem);
     }
   }
 
   @media (min-width: 64rem) {
-    .chain > .chain-item::after {
-      left: calc(50% + 28px);
-      right: calc(-50% + 28px);
-      top: 27px;
+    .globe-layer {
+      inset: 0 0 0 auto;
+      width: 56vw;
+      height: auto;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 10%);
+      mask-image: linear-gradient(to right, transparent, #000 10%);
     }
 
-    .chain > .chain-item.chain-end::after {
-      right: 0;
+    .globe-toggle {
+      top: auto;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      left: auto;
     }
-
-    .chain > .chain-gap::before {
-      top: 27px;
-    }
-  }
-
-  /* Skrin paling sempit: ruang lebih kecil supaya penyambung dan label tidak terkatup. */
-  @media (max-width: 359px) {
-    .chain > .chain-gap {
-      flex-basis: 1rem;
-    }
-  }
-
-  /*
-    Grid blok projek: penyambung mendatar hanya di antara blok yang berkongsi baris.
-    Pecahan baris — sm (2 lajur): 0-1, 2-3, 4, 5 · lg (3 lajur): 0-1-2, 3-4-5.
-    Pada satu lajur, blok disambung dengan garis menegak.
-  */
-  /*
-    Blok yang bertukar merah: semua teks di dalamnya dipaksa putih,
-    kerana warna lembut (2.39:1) tidak boleh dibaca atas --signal.
-  */
-  .block-link:hover *,
-  .block-link:focus-visible * {
-    color: var(--on-ink);
-  }
-
-  .block-grid > li {
-    position: relative;
-  }
-
-  .block-grid > li::after {
-    content: none;
-    position: absolute;
-    top: calc(50% - 1px);
-    right: -1rem;
-    width: 1rem;
-    height: 2px;
-    background: var(--ink);
-  }
-
-  .block-grid > li:not(:last-child):hover::after {
-    background: var(--signal);
-  }
-
-  @media (max-width: 39.99rem) {
-    .block-grid > li:not(:last-child)::before {
-      content: "";
-      position: absolute;
-      left: calc(50% - 1px);
-      bottom: -1rem;
-      width: 2px;
-      height: 1rem;
-      background: var(--ink);
-    }
-  }
-
-  @media (min-width: 40rem) {
-    .block-grid > li.c-sm::after,
-    .block-grid > li.c-sm-not-lg::after {
-      content: "";
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .block-grid > li.c-sm-not-lg::after {
-      content: none;
-    }
-
-    .block-grid > li.c-lg::after {
-      content: "";
-    }
-  }
-}
-
-/*
-  Satu urutan masuk sahaja: rantaian melukis diri dari kiri, kemudian teks dan kotak prompt.
-  Di luar keadaan ini elemen sentiasa kelihatan — tiada kandungan tersembunyi tanpa animasi.
-*/
-@media (prefers-reduced-motion: no-preference) {
-  .enter {
-    opacity: 0;
-    animation: enter 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
-    animation-delay: calc(var(--i, 0) * 80ms);
-  }
-
-  .chain > .chain-item::after,
-  .chain > .chain-gap::before {
-    transform: scaleX(0);
-    transform-origin: left center;
-    animation: draw 0.3s ease-out forwards;
-    animation-delay: calc(var(--i, 0) * 80ms + 60ms);
-  }
-}
-
-@keyframes enter {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes draw {
-  to {
-    transform: scaleX(1);
   }
 }

@@ -1,0 +1,66 @@
+---
+import ArrowUpRight from "./ArrowUpRight.astro";
+
+// Lima kad tanpa sel tergantung — lg (6 lajur): 3 kad merentasi 2 + 2 kad merentasi 3  ·
+// sm (2 lajur): 2 + 2 + 1 kad merentasi 2.
+const spans = ["lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-3", "sm:col-span-2 lg:col-span-3"];
+
+const services = [
+  {
+    title: "Business Website",
+    blurb: "Company sites and landing pages that load fast and stay easy to maintain.",
+    prompt: "I need a business website for ",
+  },
+  {
+    title: "SaaS Platform",
+    blurb: "Multi-tenant apps with dashboards, APIs, and billing-ready architecture.",
+    prompt: "I want to build a SaaS platform that ",
+  },
+  {
+    title: "AI Automation",
+    blurb: "AI workflows, chatbots, and API integrations for everyday business processes.",
+    prompt: "I want to automate this workflow with AI: ",
+  },
+  {
+    title: "Cloud Hosting",
+    blurb: "Deployment, domains, SSL, and monitoring on Cloudflare.",
+    prompt: "I need hosting and deployment for ",
+  },
+  {
+    title: "Cybersecurity",
+    blurb: "HTTPS, hardened headers, and least-privilege access in every build.",
+    prompt: "I need a security review for ",
+  },
+].map((service, i) => ({
+  ...service,
+  href: `mailto:support@nimfi.dev?subject=${encodeURIComponent(`Project enquiry — ${service.title}`)}&body=${encodeURIComponent(service.prompt)}`,
+}));
+---
+
+<section id="services" class="shell pb-24 lg:pb-32">
+  <h2 class="text-[2rem] font-medium leading-[1.05] tracking-[-0.02em] text-white xl:text-[2.75rem]">
+    What we build.
+  </h2>
+  <p class="mt-6 max-w-md text-base leading-[1.7] text-white/50">
+    Pick one and it opens an email to support@nimfi.dev, prefilled with what you need.
+  </p>
+
+  <ul class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
+    {
+      services.map((service, i) => (
+        <li class={spans[i]}>
+          <a href={service.href} class="card group flex h-full flex-col gap-8 p-6">
+            <span class="flex items-start justify-between gap-4">
+              <span class="text-xl font-medium text-white">{service.title}</span>
+              <ArrowUpRight class="mt-1 shrink-0 text-white/40 group-hover:text-white" />
+            </span>
+            <span>
+              <span class="block text-base leading-[1.6] text-white/50">{service.blurb}</span>
+              <span class="mt-4 block text-[13px] text-white/65 group-hover:text-white">Start an email</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

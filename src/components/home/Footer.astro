@@ -1,15 +1,39 @@
-<footer class="border-t border-rule">
-  <div class="mx-auto flex w-full max-w-5xl flex-col gap-4 px-6 py-8 sm:flex-row sm:items-start sm:justify-between lg:border-x lg:border-rule">
-    <p class="text-lg font-semibold tracking-tight" translate="no">
-      nimfi<span class="text-ink-soft">.dev</span>
+---
+import ArrowUpRight from "./ArrowUpRight.astro";
+---
+
+<footer class="relative z-10 border-t border-white/10 bg-night">
+  <div class="shell flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
+    <p class="flex items-center gap-3 text-[13px] text-white/65">
+      <svg class="size-6" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect width="48" height="48" rx="14" class="fill-white"></rect>
+        <path
+          d="M14 33V22C14 17.6 16.9 15 20.5 15C24.1 15 27 17.6 27 22V33"
+          class="stroke-night"
+          stroke-width="5"
+          stroke-linecap="round"></path>
+        <circle cx="34.5" cy="32.5" r="2.8" class="fill-night"></circle>
+      </svg>
+      <span translate="no">&copy; {new Date().getFullYear()} Nimfi.dev</span>
     </p>
 
-    <div class="text-sm text-ink-muted sm:text-right">
-      <p>Built with Astro, TypeScript, Hono, PostgreSQL and Cloudflare.</p>
-      <p class="mt-2">
-        <a href="mailto:support@nimfi.dev" class="text-ink hover:underline">support@nimfi.dev</a>
-      </p>
-      <p class="mt-2">&copy; {new Date().getFullYear()} Nimfi.dev</p>
-    </div>
+    <p class="text-xs text-white/50">Built with Astro, TypeScript, Hono, PostgreSQL and Cloudflare.</p>
+
+    <nav aria-label="Footer" class="flex items-center gap-6 text-[13px] text-white/65">
+      <a href="mailto:support@nimfi.dev" class="inline-flex items-center gap-1 transition-colors hover:text-white">
+        Email
+        <ArrowUpRight />
+      </a>
+      <a
+        href="https://blog.nimfi.dev"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1 transition-colors hover:text-white"
+      >
+        Blog
+        <ArrowUpRight />
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+    </nav>
   </div>
 </footer>

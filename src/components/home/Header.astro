@@ -1,29 +1,82 @@
-<header class="border-b border-rule">
-  <div class="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-5 lg:border-x lg:border-rule">
-    <a href="/" translate="no" class="flex items-center gap-2.5 text-lg font-semibold tracking-tight text-ink">
-      <svg class="h-6 w-6" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-        <rect width="48" height="48" rx="12" class="fill-ink" />
-        <path d="M14 33V22C14 17.6 16.9 15 20.5 15C24.1 15 27 17.6 27 22V33" class="stroke-paper" stroke-width="5" stroke-linecap="round" />
-        <circle cx="34.5" cy="32.5" r="2.8" class="fill-paper" />
+---
+import ArrowUpRight from "./ArrowUpRight.astro";
+
+const menuLinks = [
+  { href: "#work", label: "Work", external: false },
+  { href: "#services", label: "Services", external: false },
+  { href: "https://blog.nimfi.dev", label: "Blog", external: true },
+];
+---
+
+<header
+  data-site-header
+  class="fixed inset-x-0 top-0 z-50 transition-colors duration-200 data-scrolled:bg-night/80 data-scrolled:backdrop-blur-md"
+>
+  <div class="shell flex h-20 items-center justify-between gap-4">
+    <a href="/" translate="no" class="flex items-center gap-2.5 text-xl font-bold tracking-tight text-white">
+      <svg class="size-8" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect width="48" height="48" rx="14" class="fill-white"></rect>
+        <path
+          d="M14 33V22C14 17.6 16.9 15 20.5 15C24.1 15 27 17.6 27 22V33"
+          class="stroke-night"
+          stroke-width="5"
+          stroke-linecap="round"></path>
+        <circle cx="34.5" cy="32.5" r="2.8" class="fill-night"></circle>
       </svg>
-      nimfi<span class="text-ink-soft">.dev</span>
+      nimfi<span class="text-white/65">.dev</span>
     </a>
 
-    <nav class="flex items-center gap-6" aria-label="Main">
-      <a
-        href="https://blog.nimfi.dev"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-sm text-ink-soft hover:text-ink"
-      >
-        Blog
+    <nav aria-label="Main" class="flex items-center gap-1">
+      {
+        menuLinks.map((link) => (
+          <a
+            href={link.href}
+            target={link.external ? "_blank" : undefined}
+            rel={link.external ? "noopener noreferrer" : undefined}
+            class="hidden px-3 py-2 text-[15px] text-white/65 transition-colors hover:text-white lg:inline-flex lg:items-center lg:gap-1"
+          >
+            {link.label}
+            {link.external && <ArrowUpRight class="text-white/50" />}
+          </a>
+        ))
+      }
+
+      <a href="mailto:support@nimfi.dev" class="btn btn-primary btn-sm ml-2 hidden sm:inline-flex">
+        Email us
       </a>
-      <a
-        href="mailto:support@nimfi.dev"
-        class="bg-ink px-4 py-2 text-sm font-medium text-paper hover:bg-signal"
-      >
-        Email
-      </a>
+
+      <details data-menu class="relative lg:hidden">
+        <summary
+          class="flex size-11 cursor-pointer list-none items-center justify-center rounded-full text-white"
+          aria-label="Menu"
+        >
+          <svg class="size-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+        </summary>
+
+        <div class="absolute right-0 top-[calc(100%+0.5rem)] w-52 rounded-xl border border-white/10 bg-night p-2 shadow-2xl">
+          {
+            menuLinks.map((link) => (
+              <a
+                href={link.href}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
+                class="flex items-center justify-between rounded-lg px-3 py-2.5 text-[15px] text-white/80 hover:bg-white/5 hover:text-white"
+              >
+                {link.label}
+                {link.external && <ArrowUpRight class="text-white/50" />}
+                {link.external && <span class="sr-only">(opens in a new tab)</span>}
+              </a>
+            ))
+          }
+          <a href="mailto:support@nimfi.dev" class="block rounded-lg px-3 py-2.5 text-[15px] text-white/80 hover:bg-white/5 hover:text-white sm:hidden">
+            Email us
+          </a>
+        </div>
+      </details>
     </nav>
   </div>
 </header>
+
+<script src="../../scripts/site.ts"></script>

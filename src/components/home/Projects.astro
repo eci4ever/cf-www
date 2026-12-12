@@ -1,57 +1,64 @@
 ---
 import { projects } from "../../data/projects";
+import ArrowUpRight from "./ArrowUpRight.astro";
 
-// Kelas penyambung mengikut pecahan baris — lihat .block-grid dalam global.css.
-// sm (2 lajur): 0-1, 2-3, 4, 5  ·  lg (3 lajur): 0-1-2, 3-4-5
-const connectors = ["c-sm", "c-lg", "c-sm-not-lg", "c-lg", "c-lg"];
+const blog = {
+  title: "Blog",
+  domain: "blog.nimfi.dev",
+  blurb: "Notes on code, projects, and things learned along the way.",
+  href: "https://blog.nimfi.dev",
+};
 ---
 
-<section id="work" class="border-t border-rule">
-  <div class="mx-auto w-full max-w-5xl px-6 py-16 sm:py-20 lg:border-x lg:border-rule">
-    <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Selected work</h2>
-    <p class="mt-3 max-w-xl text-lg text-ink-soft">Live projects built and maintained by Nimfi.dev.</p>
+<section id="work" class="shell py-24 lg:py-32">
+  <h2 class="text-[2rem] font-medium leading-[1.05] tracking-[-0.02em] text-white xl:text-[2.75rem]">
+    Selected work.
+  </h2>
+  <p class="mt-6 max-w-md text-base leading-[1.7] text-white/50">
+    Live products built and maintained by Nimfi.dev. Open any of them.
+  </p>
 
-    <ul class="block-grid mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {projects.map((project, i) => (
-        <li class={connectors[i]}>
+  <ul class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      projects.map((project) => (
+        <li>
           <a
             href={project.url}
             target="_blank"
             rel="noopener noreferrer"
-            class="block-link group flex min-h-52 flex-col justify-between bg-ink p-5 text-on-ink hover:bg-signal focus-visible:bg-signal"
+            class="card group flex h-full flex-col justify-between gap-8 p-6"
           >
-            <div class="flex items-center justify-between gap-4 text-sm text-on-ink-soft group-hover:text-on-ink group-focus-visible:text-on-ink">
-              <span>{project.domain}</span>
-              <span class="font-medium">Live</span>
-            </div>
-            <div class="mt-8">
-              <h3 class="text-2xl font-bold tracking-tight">{project.title}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-on-ink-soft group-hover:text-on-ink group-focus-visible:text-on-ink">
-                {project.blurb}
-                <span class="sr-only"> (opens in a new tab)</span>
-              </p>
-            </div>
+            <span class="flex items-center justify-between gap-4">
+              <span class="truncate font-mono text-xs text-white/50">{project.domain}</span>
+              <ArrowUpRight class="shrink-0 text-white/40 group-hover:text-white" />
+            </span>
+            <span>
+              <span class="block text-xl font-medium text-white">{project.title}</span>
+              <span class="mt-1.5 block text-base leading-[1.6] text-white/50">{project.blurb}</span>
+            </span>
+            <span class="sr-only">(opens in a new tab)</span>
           </a>
         </li>
-      ))}
+      ))
+    }
 
-      <li>
-        <a
-          href="https://blog.nimfi.dev"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group flex min-h-52 flex-col justify-between border border-ink p-5 hover:bg-ink focus-visible:bg-ink"
-        >
-          <div class="text-sm text-ink-soft group-hover:text-on-ink-soft group-focus-visible:text-on-ink-soft">blog.nimfi.dev</div>
-          <div class="mt-8">
-            <h3 class="text-2xl font-bold tracking-tight">Blog</h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-soft group-hover:text-on-ink-soft group-focus-visible:text-on-ink-soft">
-              Notes on code, projects, and things learned along the way.
-              <span class="sr-only"> (opens in a new tab)</span>
-            </p>
-          </div>
-        </a>
-      </li>
-    </ul>
-  </div>
+    <li>
+      <a
+        href={blog.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="card card-outline group flex h-full flex-col justify-between gap-8 p-6"
+      >
+        <span class="flex items-center justify-between gap-4">
+          <span class="truncate font-mono text-xs text-white/50">{blog.domain}</span>
+          <ArrowUpRight class="shrink-0 text-white/40 group-hover:text-white" />
+        </span>
+        <span>
+          <span class="block text-xl font-medium text-white">{blog.title}</span>
+          <span class="mt-1.5 block text-base leading-[1.6] text-white/50">{blog.blurb}</span>
+        </span>
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+    </li>
+  </ul>
 </section>

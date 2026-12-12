@@ -3,18 +3,19 @@ import Layout from "../layouts/Layout.astro";
 import Header from "../components/home/Header.astro";
 import Hero from "../components/home/Hero.astro";
 import Projects from "../components/home/Projects.astro";
+import Services from "../components/home/Services.astro";
 import Footer from "../components/home/Footer.astro";
 ---
 
-<Layout title="Nimfi.dev — Build smarter. Host faster." description="Nimfi.dev builds software, AI products, and cloud infrastructure for businesses — hosted on Cloudflare, secured from day one.">
-  <div class="flex min-h-svh flex-col">
-    <Header />
-    <main id="main" class="flex-1">
-      <div class="mx-auto w-full max-w-5xl px-6 pb-20 lg:border-x lg:border-rule">
-        <Hero />
-      </div>
-      <Projects />
-    </main>
-    <Footer />
-  </div>
+<Layout
+  title="Build smarter. Host faster."
+  description="Nimfi.dev builds software, AI products, and cloud infrastructure for businesses — hosted on Cloudflare, secured from day one."
+>
+  <Header />
+  <main id="main" class="relative z-10">
+    <Hero />
+    <Projects />
+    <Services />
+  </main>
+  <Footer />
 </Layout>
